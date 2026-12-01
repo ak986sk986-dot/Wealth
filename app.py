@@ -52,7 +52,7 @@ st.markdown("""
     }
     /* 確保 DataFrame 內部儲存格文字大小 */
     [data-testid="stDataFrame"] div {
-        font-size: 20px !important;
+        font-size: 24px !important;
     }
 </style>
 """, unsafe_allow_html=True)
