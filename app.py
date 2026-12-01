@@ -9,12 +9,26 @@ import ssl
 import re
 import time
 from datetime import datetime, timedelta, timezone
+import os
 from matplotlib.figure import Figure
-from matplotlib import rcParams
+from matplotlib import rcParams, font_manager
 
-# 支援雲端與本地中文字型，避免圖表中文變成方塊
-rcParams["font.sans-serif"] = ["Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", "DejaVu Sans"]
-rcParams["axes.unicode_minus"] = False
+@st.cache_resource
+def setup_chinese_font():
+    font_path = "NotoSansCJKtc-Regular.otf"
+    if not os.path.exists(font_path):
+        url = "https://github.com/googlefonts/noto-cjk/raw/main/Sans/OTF/TraditionalChinese/NotoSansCJKtc-Regular.otf"
+        try:
+            urllib.request.urlretrieve(url, font_path)
+        except Exception:
+            return
+    if os.path.exists(font_path):
+        font_manager.fontManager.addfont(font_path)
+        prop = font_manager.FontProperties(fname=font_path)
+        rcParams["font.sans-serif"] = [prop.get_name(), "DejaVu Sans"]
+        rcParams["axes.unicode_minus"] = False
+
+setup_chinese_font()
 
 # 頁面寬螢幕設定
 st.set_page_config(
